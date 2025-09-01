@@ -1,0 +1,50 @@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<input type="text" id="email" placeholder="usuario@duoc.cl" />
+<button id="validacion">Validar</button>
+<div id="result"></div>
+
+<input type="text" id="password" placeholder="5XpR63*f3#">
+<div id="resultadoP"></div>
+
+<script>
+    function validateEmailAddress(email) {
+        var re = /^[a-zA-Z0-9._%+-]+@duoc\.cl$/;
+        return re.test(email);
+    }
+    //<button id ="contraVal">Validacion</button>
+    function validateEmail() {
+        $("#result").text("");
+        var emailaddress = $("#email").val();
+        if (validateEmailAddress(emailaddress) && emailaddress.length <= 60) {
+            $("#result").text(emailaddress + " es válido :)");
+            $("#result").css("color", "green");
+        } else {
+            $("#result").text(emailaddress + " no es válido, utiliza un correo @duoc.cl");
+            $("#result").css("color", "red");
+        }
+        return false;
+
+    }
+
+    function validarPassword(password){
+        var er = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/;
+        return er.test(password)
+    }
+
+    function validatePassword(){
+        $("#resultadoP").text("");
+        var password = $("#password").val();
+        if (validarPassword(password)){
+            $("#resultadoP").text("Contraseña válida :D");
+            $("#resultadoP").css("color", "green");
+        }else{
+            $("#resultadoP").text("Contraseña debe tener al menos una letra minuscula y mayuscula, un numero y un carater especial ");
+            $("#resultadoP").css("color", "red");
+        }
+        return false;
+    }
+
+$("#validacion").bind("click", validateEmail,);
+$("#validacion").bind("click", validatePassword);
+</script>
